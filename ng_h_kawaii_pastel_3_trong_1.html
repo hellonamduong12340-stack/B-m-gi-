@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Đồng Hồ Kawaii Pastel 3 trong 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Caveat:wght@600;700&family=Comfortaa:wght@500;700&family=Fredoka:wght@500;700&family=Inter:wght@500;700;800&family=JetBrains+Mono:wght@600;700;800&family=Quicksand:wght@500;700&family=Pacifico&family=Space+Mono:wght@700&family=VT323&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #ffe4ec 0%, #fff0f5 50%, #fce7f3 100%);
+            --card-bg: rgba(255, 255, 255, 0.84);
+            --card-border: #fbcfe8;
+            --primary: #ec4899;
+            --primary-hover: #db2777;
+            --primary-soft: #fdf2f8;
+            --text-main: #4a192c;
+            --text-muted: #9d5c75;
+            --display-bg: #fff5f8;
+            --accent-glow: rgba(236, 72, 153, 0.25);
+            --app-font: 'Quicksand', 'Inter', sans-serif;
+            --num-font: 'JetBrains Mono', monospace;
+        }
+
+        /* 6 Theme Pastel */
+        body[data-theme="strawberry"] {
+            --bg-gradient: linear-gradient(135deg, #ffe4ec 0%, #fff0f5 50%, #fce7f3 100%);
+            --card-bg: rgba(255, 255, 255, 0.84);
+            --card-border: #fbcfe8;
+            --primary: #ec4899;
+            --primary-hover: #db2777;
+            --primary-soft: #fdf2f8;
+            --text-main: #4a192c;
+            --text-muted: #9d5c75;
+            --display-bg: #fff5f8;
+            --accent-glow: rgba(236, 72, 153, 0.25);
+        }
+
+        body[data-theme="matcha"] {
+            --bg-gradient: linear-gradient(135deg, #dcfce7 0%, #f0fdf4 50%, #d1fae5 100%);
+            --card-bg: rgba(255, 255, 255, 0.84);
+            --card-border: #bbf7d0;
+            --primary: #10b981;
+            --primary-hover: #059669;
+            --primary-soft: #ecfdf5;
+            --text-main: #143628;
+            --text-muted: #4b7c65;
+            --display-bg: #f2fdf7;
+            --accent-glow: rgba(16, 185, 129, 0.25);
+        }
+
+        body[data-theme="taro"] {
+            --bg-gradient: linear-gradient(135deg, #ede9fe 0%, #f5f3ff 50%, #e0e7ff 100%);
+            --card-bg: rgba(255, 255, 255, 0.84);
+            --card-border: #ddd6fe;
+            --primary: #8b5cf6;
+            --primary-hover: #7c3aed;
+            --primary-soft: #f5f3ff;
+            --text-main: #2e1a47;
+            --text-muted: #6d598a;
+            --display-bg: #f7f5ff;
+            --accent-glow: rgba(139, 92, 246, 0.25);
+        }
+
+        body[data-theme="sky"] {
+            --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 50%, #cffafe 100%);
+            --card-bg: rgba(255, 255, 255, 0.84);
+            --card-border: #bae6fd;
+            --primary: #0ea5e9;
+            --primary-hover: #0284c7;
+            --primary-soft: #f0f9ff;
+            --text-main: #0f2c44;
+            --text-muted: #4a7699;
+            --display-bg: #f3faff;
+            --accent-glow: rgba(14, 165, 233, 0.25);
+        }
+
+        body[data-theme="peach"] {
+            --bg-gradient: linear-gradient(135deg, #ffedd5 0%, #fff7ed 50%, #fef3c7 100%);
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-border: #fed7aa;
+            --primary: #f97316;
+            --primary-hover: #ea580c;
+            --primary-soft: #fff7ed;
+            --text-main: #43200b;
+            --text-muted: #935b37;
+            --display-bg: #fff9f2;
+            --accent-glow: rgba(249, 115, 22, 0.25);
+        }
+
+        body[data-theme="lemon"] {
+            --bg-gradient: linear-gradient(135deg, #fef9c3 0%, #fefce8 50%, #ecfccb 100%);
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-border: #fef08a;
+            --primary: #eab308;
+            --primary-hover: #ca8a04;
+            --primary-soft: #fefce8;
+            --text-main: #3f3508;
+            --text-muted: #857424;
+            --display-bg: #fffef2;
+            --accent-glow: rgba(234, 179, 8, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--app-font);
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100dvh;
+            margin: 0;
+            transition: background 0.45s ease, color 0.3s ease;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .num-font {
+            font-family: var(--app-font);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Trang trí bay lơ lửng phía sau */
+        #decorLayer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-decor {
+            position: absolute;
+            user-select: none;
+            opacity: 0.72;
+            animation: floatDrift linear infinite;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.06));
+        }
+
+        @keyframes floatDrift {
+            0% {
+                transform: translateY(108vh) rotate(0deg) scale(0.92);
+                opacity: 0;
+            }
+            12% {
+                opacity: 0.78;
+            }
+            88% {
+                opacity: 0.78;
+            }
+            100% {
+                transform: translateY(-14vh) rotate(360deg) scale(1.05);
+                opacity: 0;
+            }
+        }
+
+        /* Thẻ chính + các kiểu khung */
+        .main-card {
+            position: relative;
+            z-index: 10;
+            background: var(--card-bg);
+            border: 3px solid var(--card-border);
+            box-shadow: 0 22px 48px -12px var(--accent-glow), 0 6px 0 var(--card-border);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1), box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+        }
+
+        .main-card.frame-stitch {
+            outline: 2px dashed var(--primary);
+            outline-offset: -8px;
+        }
+
+        .main-card.frame-glow {
+            box-shadow: 0 0 0 3px var(--card-border), 0 0 36px var(--accent-glow), 0 20px 40px -12px rgba(0, 0, 0, 0.12);
+        }
+
+        .main-card.frame-washi::before,
+        .main-card.frame-washi::after {
+            content: "";
+            position: absolute;
+            width: 74px;
+            height: 20px;
+            background: var(--primary);
+            opacity: 0.32;
+            border-radius: 6px;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .main-card.frame-washi::before {
+            top: -8px;
+            left: 22px;
+            transform: rotate(-7deg);
+        }
+
+        .main-card.frame-washi::after {
+            top: -8px;
+            right: 22px;
+            transform: rotate(7deg);
+        }
+
+        .corner-sticker {
+            position: absolute;
+            font-size: 1.25rem;
+            pointer-events: none;
+            z-index: 15;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.08));
+        }
+
+        /* Nút iOS spring */
+        .ios-btn {
+            transition: transform 0.24s cubic-bezier(0.32, 0.72, 0, 1), box-shadow 0.24s ease, background-color 0.2s ease, opacity 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        .ios-btn:active {
+            transform: scale(0.92);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 5px 0 var(--primary-hover), 0 10px 20px -6px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-primary:active {
+            transform: translateY(3px) scale(0.95);
+            box-shadow: 0 2px 0 var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--primary-soft);
+            color: var(--text-main);
+            border: 2px solid var(--card-border);
+            box-shadow: 0 4px 0 var(--card-border);
+        }
+
+        .btn-secondary:active {
+            transform: translateY(2px) scale(0.95);
+            box-shadow: 0 2px 0 var(--card-border);
+        }
+
+        /* Segmented Control kiểu iPhone */
+        .ios-segmented {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 4px;
+            border-radius: 1.15rem;
+            background: rgba(255, 255, 255, 0.65);
+            border: 2px solid var(--card-border);
+        }
+
+        .tab-pill {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            bottom: 4px;
+            width: calc((100% - 8px) / 4);
+            border-radius: 0.9rem;
+            background: var(--primary);
+            box-shadow: 0 4px 12px -2px var(--accent-glow);
+            transition: transform 0.42s cubic-bezier(0.32, 0.72, 0, 1), background-color 0.3s ease;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .tab-btn {
+            position: relative;
+            z-index: 1;
+            padding: 8px 4px;
+            border-radius: 0.9rem;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            transition: color 0.25s ease, transform 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+            -webkit-tap-highlight-color: transparent;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            color: #ffffff;
+        }
+
+        .tab-btn:active {
+            transform: scale(0.94);
+        }
+
+        /* Carousel lướt ngang kiểu iPhone */
+        .ios-viewport {
+            width: 100%;
+            overflow: hidden;
+            touch-action: pan-y;
+            cursor: grab;
+        }
+
+        .ios-viewport:active {
+            cursor: grabbing;
+        }
+
+        .ios-track {
+            display: flex;
+            width: 400%;
+            transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+            will-change: transform;
+        }
+
+        .ios-track.dragging {
+            transition: none !important;
+        }
+
+        .ios-page {
+            width: 25%;
+            flex-shrink: 0;
+            padding: 2px;
+            transition: opacity 0.38s ease, transform 0.45s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+
+        .ios-page.inactive {
+            opacity: 0.45;
+            transform: scale(0.96);
+        }
+
+        .ios-page.active-page {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Màn hình đồng hồ */
+        .display-box {
+            background: var(--display-bg);
+            border: 2px solid var(--card-border);
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .mascot-bounce {
+            display: inline-block;
+            animation: mascotJump 2.2s ease-in-out infinite;
+        }
+
+        .mascot-running {
+            animation: mascotRun 0.52s ease-in-out infinite;
+        }
+
+        @keyframes mascotJump {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(-4deg); }
+        }
+
+        @keyframes mascotRun {
+            0%, 100% { transform: translateY(0) rotate(-7deg) scale(1.05); }
+            50% { transform: translateY(-7px) rotate(7deg) scale(1.08); }
+        }
+
+        /* Thanh cuộn lap */
+        .lap-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .lap-scroll::-webkit-scrollbar-thumb {
+            background: var(--card-border);
+            border-radius: 9999px;
+        }
+
+        /* iOS Bottom Sheet Modal */
+        .ios-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(34, 20, 30, 0.32);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.32s ease;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        @media (min-width: 640px) {
+            .ios-modal-backdrop {
+                align-items: center;
+                padding: 16px;
+            }
+        }
+
+        .ios-modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .ios-bottom-sheet {
+            width: 100%;
+            max-width: 520px;
+            max-height: 88dvh;
+            overflow-y: auto;
+            background: var(--card-bg);
+            border: 3px solid var(--card-border);
+            border-radius: 1.85rem 1.85rem 0 0;
+            box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.14);
+            transform: translateY(100%);
+            transition: transform 0.46s cubic-bezier(0.32, 0.72, 0, 1);
+            padding: 16px 20px 24px 20px;
+        }
+
+        @media (min-width: 640px) {
+            .ios-bottom-sheet {
+                border-radius: 1.85rem;
+                transform: translateY(24px) scale(0.96);
+            }
+        }
+
+        .ios-modal-backdrop.open .ios-bottom-sheet {
+            transform: translateY(0) scale(1);
+        }
+
+        .sheet-handle {
+            width: 40px;
+            height: 5px;
+            border-radius: 9999px;
+            background: var(--card-border);
+            margin: 0 auto 12px auto;
+        }
+
+        /* Confetti */
+        .confetti-piece {
+            position: fixed;
+            top: -16px;
+            z-index: 80;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-16px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Toast */
+        #toast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            opacity: 0;
+            z-index: 95;
+            pointer-events: none;
+            transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.28s ease;
+        }
+
+        #toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Khung load khởi động */
+        #splashScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 120;
+            background: var(--bg-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: opacity 0.45s cubic-bezier(0.32, 0.72, 0, 1), transform 0.5s cubic-bezier(0.32, 0.72, 0, 1), visibility 0.45s ease;
+        }
+
+        #splashScreen.splash-hide {
+            opacity: 0;
+            transform: scale(1.04);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .splash-card {
+            width: 100%;
+            max-width: 360px;
+            background: var(--card-bg);
+            border: 3px solid var(--card-border);
+            box-shadow: 0 24px 50px -14px rgba(0, 0, 0, 0.14), 0 6px 0 var(--card-border);
+            backdrop-filter: blur(20px) saturate(165%);
+            -webkit-backdrop-filter: blur(20px) saturate(165%);
+            border-radius: 2rem;
+            padding: 28px 24px;
+            text-align: center;
+        }
+
+        .splash-mascot-wrap {
+            width: 78px;
+            height: 78px;
+            margin: 0 auto 14px auto;
+            border-radius: 9999px;
+            background: var(--display-bg);
+            border: 2px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 0 8px 20px -6px var(--accent-glow);
+            animation: mascotJump 1.1s ease-in-out infinite;
+        }
+
+        .splash-track {
+            width: 100%;
+            height: 10px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.75);
+            border: 1.5px solid var(--card-border);
+            overflow: hidden;
+        }
+
+        .splash-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 9999px;
+            background: var(--primary);
+            box-shadow: 0 0 12px var(--accent-glow);
+            transition: width 0.16s ease-out;
+        }
+    </style>
+</head>
+<body data-theme="strawberry" class="flex flex-col items-center justify-center p-3 sm:p-6">
+
+    <!-- Khung load khởi động -->
+    <div id="splashScreen" aria-live="polite">
+        <div class="splash-card">
+            <div id="splashMascot" class="splash-mascot-wrap">🐱</div>
+            <div id="splashTitle" class="text-lg font-extrabold tracking-tight mb-1">Bấm giờ siêu cute</div>
+            <div id="splashStatus" class="text-xs font-bold text-[var(--text-muted)] mb-4">Đang chuẩn bị đồng hồ...</div>
+            <div class="splash-track mb-2.5">
+                <div id="splashBar" class="splash-fill"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] font-extrabold text-[var(--text-muted)]">
+                <span>✨ Kawaii 3-in-1</span>
+                <span id="splashPercent" class="tabular-nums text-[var(--primary)]">0%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lớp trang trí bay lơ lửng phía sau -->
+    <div id="decorLayer"></div>
+
+    <!-- Thẻ chính -->
+    <main id="mainCard" class="main-card w-full max-w-md rounded-[2rem] p-4 sm:p-6">
+        <!-- Sticker góc thẻ -->
+        <span id="cornerTL" class="corner-sticker -top-3 -left-2">🌸</span>
+        <span id="cornerTR" class="corner-sticker -top-3 -right-2">✨</span>
+
+        <!-- Header -->
+        <header class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <span id="mascotDisplay" class="mascot-bounce text-3xl shrink-0">🐱</span>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <h1 id="appTitle" class="text-base sm:text-lg font-extrabold truncate">Bấm giờ siêu cute</h1>
+                        <button type="button" onclick="editTitle()" title="Đổi tên đồng hồ" class="ios-btn text-xs px-1.5 py-0.5 rounded-lg bg-white/70 hover:bg-white border border-[var(--card-border)]">✏️</button>
+                    </div>
+                    <p id="subStatus" class="text-[11px] font-bold text-[var(--text-muted)] truncate">Vuốt ngang hoặc bấm tab để lướt mượt ✨</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" id="headerClockModeBtn" onclick="toggleHourFormat()" title="Đổi 24h / 12h Sáng/Tối" class="ios-btn btn-secondary px-2.5 h-9 rounded-xl flex items-center justify-center text-xs font-extrabold">
+                    24h
+                </button>
+                <button type="button" onclick="toggleSound()" title="Bật/tắt âm thanh" class="ios-btn btn-secondary w-9 h-9 rounded-xl flex items-center justify-center text-sm">
+                    <span id="soundIcon">🔊</span>
+                </button>
+                <button type="button" onclick="openSettings()" title="Trang trí, Font & Chuông" class="ios-btn btn-secondary px-2.5 h-9 rounded-xl flex items-center gap-1 text-xs font-extrabold">
+                    <span>🎨</span>
+                    <span class="hidden sm:inline">Tùy chỉnh</span>
+                </button>
+            </div>
+        </header>
+        <!-- Thanh chuyển 4 tab kiểu iOS Segmented Control -->
+        <nav class="ios-segmented mb-4" aria-label="Chuyển chế độ đồng hồ">
+            <div id="tabPill" class="tab-pill"></div>
+            <button type="button" data-tab="stopwatch" onclick="switchTab('stopwatch')" class="tab-btn active">⏱️ Bấm giờ</button>
+            <button type="button" data-tab="timer" onclick="switchTab('timer')" class="tab-btn">⏳ Hẹn giờ</button>
+            <button type="button" data-tab="alarm" onclick="switchTab('alarm')" class="tab-btn">⏰ Báo thức</button>
+            <button type="button" data-tab="world" onclick="switchTab('world')" class="tab-btn">🌍 4 nước</button>
+        </nav>
+
+        <!-- Khung lướt ngang 4 trang -->
+        <div id="iosViewport" class="ios-viewport">
+            <div id="iosTrack" class="ios-track">
+
+                <!-- TAB 1: BẤM GIỜ MILI GIÂY -->
+                <section id="tab-stopwatch" class="ios-page active-page">
+                    <div class="display-box rounded-3xl p-4 sm:p-5 mb-4 text-center">
+                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-muted)] mb-1">
+                            Chính xác từng mili giây
+                        </div>
+                        <div id="swDisplay" class="num-font text-3xl sm:text-4xl font-extrabold tracking-tight">
+                            00:00:00<span id="swMs" class="text-xl sm:text-2xl text-[var(--primary)]">.000</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5 mb-4">
+                        <button type="button" id="swStartBtn" onclick="toggleStopwatch()" class="ios-btn btn-primary col-span-2 py-3 rounded-2xl font-extrabold text-sm sm:text-base">
+                            ▶️ Bắt đầu
+                        </button>
+                        <button type="button" id="swLapBtn" onclick="recordLap()" disabled class="ios-btn btn-secondary py-3 rounded-2xl font-extrabold text-sm disabled:opacity-45">
+                            🚩 Vòng
+                        </button>
+                    </div>
+
+                    <div class="flex items-center justify-between mb-2">
+                        <button type="button" onclick="resetStopwatch()" class="ios-btn text-xs font-extrabold px-3 py-1.5 rounded-xl bg-white/75 border border-[var(--card-border)] hover:bg-white">
+                            🔄 Đặt lại
+                        </button>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="copyLaps()" class="ios-btn text-xs font-extrabold px-2.5 py-1.5 rounded-xl bg-white/75 border border-[var(--card-border)] hover:bg-white">
+                                📋 Sao chép
+                            </button>
+                            <button type="button" onclick="clearLaps()" class="ios-btn text-xs font-extrabold px-2.5 py-1.5 rounded-xl bg-white/75 border border-[var(--card-border)] hover:bg-white">
+                                🗑️ Xóa vòng
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="lapList" class="lap-scroll max-h-44 overflow-y-auto space-y-2 pr-0.5">
+                        <div class="text-center text-xs font-bold text-[var(--text-muted)] py-6 rounded-2xl bg-white/50 border border-dashed border-[var(--card-border)]">
+                            Chưa có vòng nào — bấm <b>🚩 Vòng</b> khi đang chạy nhé!
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 2: HẸN GIỜ + TÙY CHỈNH MỐC THỜI GIAN -->
+                <section id="tab-timer" class="ios-page inactive">
+                    <div class="display-box rounded-3xl p-4 sm:p-5 mb-3 text-center">
+                        <div id="timerLabelText" class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-muted)] mb-1">
+                            Sẵn sàng hẹn giờ
+                        </div>
+                        <div id="timerDisplay" class="num-font text-4xl sm:text-5xl font-extrabold tracking-tight mb-3">
+                            05:00
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-white/80 border border-[var(--card-border)] overflow-hidden">
+                            <div id="timerProgressBar" class="h-full w-full rounded-full transition-all duration-150" style="background: var(--primary);"></div>
+                        </div>
+                    </div>
+
+                    <!-- Ô nhập giờ / phút / giây -->
+                    <div id="timerInputs" class="grid grid-cols-3 gap-2 mb-3">
+                        <label class="bg-white/75 border border-[var(--card-border)] rounded-2xl p-2 text-center">
+                            <span class="block text-[10px] font-extrabold text-[var(--text-muted)]">GIỜ</span>
+                            <input id="tmHours" type="number" min="0" max="99" value="0" oninput="syncTimerFromInputs()" class="num-font w-full bg-transparent text-center text-lg font-extrabold focus:outline-none" />
+                        </label>
+                        <label class="bg-white/75 border border-[var(--card-border)] rounded-2xl p-2 text-center">
+                            <span class="block text-[10px] font-extrabold text-[var(--text-muted)]">PHÚT</span>
+                            <input id="tmMinutes" type="number" min="0" max="59" value="5" oninput="syncTimerFromInputs()" class="num-font w-full bg-transparent text-center text-lg font-extrabold focus:outline-none" />
+                        </label>
+                        <label class="bg-white/75 border border-[var(--card-border)] rounded-2xl p-2 text-center">
+                            <span class="block text-[10px] font-extrabold text-[var(--text-muted)]">GIÂY</span>
+                            <input id="tmSeconds" type="number" min="0" max="59" value="0" oninput="syncTimerFromInputs()" class="num-font w-full bg-transparent text-center text-lg font-extrabold focus:outline-none" />
+                        </label>
+                    </div>
+
+                    <!-- Preset thời gian nhanh + Tùy chỉnh mốc -->
+                    <div class="mb-3">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="text-[11px] font-extrabold text-[var(--text-muted)]">⚡ Mốc thời gian nhanh</span>
+                            <button type="button" onclick="toggleCustomPresetForm()" class="ios-btn text-[11px] font-extrabold text-[var(--primary)] hover:underline">
+                                + Thêm mốc riêng
+                            </button>
+                        </div>
+
+                        <div id="timerPresetsContainer" class="flex flex-wrap gap-1.5"></div>
+
+                        <!-- Form tạo mốc tùy chỉnh -->
+                        <div id="customPresetForm" class="hidden mt-2 p-2.5 rounded-2xl bg-white/80 border border-[var(--card-border)] space-y-2">
+                            <div class="text-[11px] font-extrabold">✨ Tạo mốc hẹn giờ riêng</div>
+                            <input id="customPresetName" type="text" maxlength="20" placeholder="Tên mốc (VD: Pha trà, Tập giãn cơ...)" class="w-full text-xs font-bold px-2.5 py-1.5 rounded-xl bg-white border border-[var(--card-border)] focus:outline-none" />
+                            <div class="grid grid-cols-3 gap-1.5">
+                                <input id="cpHours" type="number" min="0" max="99" value="0" placeholder="Giờ" class="num-font text-xs font-extrabold text-center py-1.5 rounded-xl bg-white border border-[var(--card-border)]" />
+                                <input id="cpMinutes" type="number" min="0" max="59" value="10" placeholder="Phút" class="num-font text-xs font-extrabold text-center py-1.5 rounded-xl bg-white border border-[var(--card-border)]" />
+                                <input id="cpSeconds" type="number" min="0" max="59" value="0" placeholder="Giây" class="num-font text-xs font-extrabold text-center py-1.5 rounded-xl bg-white border border-[var(--card-border)]" />
+                            </div>
+                            <div class="flex justify-end gap-1.5">
+                                <button type="button" onclick="toggleCustomPresetForm(false)" class="ios-btn text-xs font-bold px-2.5 py-1 rounded-xl bg-white border border-[var(--card-border)]">Hủy</button>
+                                <button type="button" onclick="addCustomPreset()" class="ios-btn btn-primary text-xs font-extrabold px-3 py-1 rounded-xl">Lưu mốc</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nút điều khiển hẹn giờ -->
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" id="timerStartBtn" onclick="toggleTimer()" class="ios-btn btn-primary col-span-2 py-3 rounded-2xl font-extrabold text-sm sm:text-base">
+                            ▶️ Bắt đầu hẹn giờ
+                        </button>
+                        <button type="button" onclick="resetTimer()" class="ios-btn btn-secondary py-3 rounded-2xl font-extrabold text-sm">
+                            🔄 Đặt lại
+                        </button>
+                    </div>
+
+                    <!-- Nút tắt chuông khi báo thức đang reo -->
+                    <button type="button" id="stopAlarmBtn" onclick="stopAlarmSound()" class="hidden ios-btn w-full mt-2.5 py-2.5 rounded-2xl font-extrabold text-sm bg-rose-500 text-white shadow-md">
+                        🔕 Tắt chuông báo thức
+                    </button>
+                </section>
+
+                <!-- TAB 3: BÁO THỨC -->
+                <section id="tab-alarm" class="ios-page inactive">
+                    <div class="display-box rounded-3xl p-3.5 mb-3">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-extrabold">➕ Thêm báo thức mới</span>
+                            <span id="alarmLiveClock" class="num-font text-xs font-extrabold text-[var(--primary)]">00:00:00</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 mb-2">
+                            <label class="bg-white/85 border border-[var(--card-border)] rounded-2xl p-2 text-center">
+                                <span id="alarmHourLabel" class="block text-[10px] font-extrabold text-[var(--text-muted)]">GIỜ (0-23)</span>
+                                <input id="alarmHourInput" type="number" min="0" max="23" value="07" oninput="updateAlarmPeriodPreview()" class="num-font w-full bg-transparent text-center text-lg font-extrabold focus:outline-none" />
+                            </label>
+                            <label class="bg-white/85 border border-[var(--card-border)] rounded-2xl p-2 text-center">
+                                <span class="block text-[10px] font-extrabold text-[var(--text-muted)]">PHÚT</span>
+                                <input id="alarmMinuteInput" type="number" min="0" max="59" value="00" class="num-font w-full bg-transparent text-center text-lg font-extrabold focus:outline-none" />
+                            </label>
+                        </div>
+
+                        <!-- Bộ chọn Sáng / Tối (AM / PM) khi bật chế độ 12h -->
+                        <div id="alarmPeriodRow" class="hidden items-center justify-between gap-2 mb-2 px-2.5 py-1.5 rounded-2xl bg-white/80 border border-[var(--card-border)]">
+                            <span class="text-[11px] font-extrabold text-[var(--text-muted)]">Buổi (12h):</span>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" id="alarmPeriodAM" onclick="setAlarmInputPeriod('AM')" class="ios-btn px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-[var(--primary)] text-white">☀️ Sáng (AM)</button>
+                                <button type="button" id="alarmPeriodPM" onclick="setAlarmInputPeriod('PM')" class="ios-btn px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-white text-[var(--text-main)] border border-[var(--card-border)]">🌙 Tối (PM)</button>
+                            </div>
+                        </div>
+
+                        <input id="alarmLabelInput" type="text" maxlength="28" placeholder="Nhãn báo thức (VD: Dậy đi học, Uống nước...)" class="w-full text-xs font-bold px-3 py-2 rounded-xl bg-white/90 border border-[var(--card-border)] mb-2 focus:outline-none" />
+
+                        <div class="mb-2.5">
+                            <div class="text-[10px] font-extrabold text-[var(--text-muted)] mb-1">Lặp lại theo thứ (để trống = 1 lần)</div>
+                            <div id="alarmDaysPicker" class="grid grid-cols-7 gap-1">
+                                <button type="button" data-day="1" onclick="toggleAlarmDay(1)" class="alarm-day-btn ios-btn py-1.5 rounded-xl text-[11px] font-extrabold bg-white/80 border border-[var(--card-border)]">T2</button>
+                                <button type="button" data-day="2" onclick="toggleAlarmDay(2)" class="alarm-day-btn ios-btn py-1.5 rounded-xl text-[11px] font-extrabold bg-white/80 border border-[var(--card-border)]">T3</button>
+                                <button type="button" data-day="3" onclick="toggleAlarmDay(3)" class="alarm-day-btn ios-btn py-1.5 rounded-xl text-[11px] font-extrabold bg-white/80 border border-[var(--card-border)]">T4</button>
+                                <button type="button" data-day="4" onclick="toggleAlarmDay(4)" class="alarm-day-btn ios-btn py-1.5 rounded-xl text-[11px] font-extrabold bg-white/80 border border-[var(--card-border)]">T5</button>
+                                <button type="button" data-day="5" onclick="toggleAlarmDay(5)" class="alarm-day-btn ios-btn py-1.5 rounded-xl text-[11px] font-extrabold bg-white/80 border border-[var(--card-border)]">T6</button>
+                                <button type="button" data-day="6" onclick="toggleAlarmDay(6)" class="alarm-day-btn ios-btn py-1.5 rounded-xl text-[11px] font-extrabold bg-white/80 border border-[var(--card-border)]">T7</button>
+                                <button type="button" data-day="0" onclick="toggleAlarmDay(0)" class="alarm-day-btn ios-btn py-1.5 rounded-xl text-[11px] font-extrabold bg-white/80 border border-[var(--card-border)]">CN</button>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="addAlarm()" class="ios-btn btn-primary w-full py-2.5 rounded-2xl text-xs font-extrabold">
+                            ⏰ Lưu báo thức
+                        </button>
+                    </div>
+
+                    <div id="alarmListContainer" class="lap-scroll max-h-44 overflow-y-auto space-y-2 pr-0.5"></div>
+
+                    <button type="button" id="stopMorningAlarmBtn" onclick="stopAlarmSound()" class="hidden ios-btn w-full mt-2.5 py-2.5 rounded-2xl font-extrabold text-sm bg-rose-500 text-white shadow-md">
+                        🔕 Tắt chuông báo thức
+                    </button>
+                </section>
+
+                <!-- TAB 4: GIỜ THẾ GIỚI (TỐI ĐA 4 ĐỒNG HỒ) -->
+                <section id="tab-world" class="ios-page inactive">
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                        <span id="worldCountLabel" class="text-xs font-extrabold text-[var(--text-muted)]">
+                            Đã chọn: 0 / 4 quốc gia
+                        </span>
+                        <button type="button" id="hourFormatBtn" onclick="toggleHourFormat()" class="ios-btn btn-secondary text-xs font-extrabold px-2.5 py-1 rounded-xl">
+                            24h
+                        </button>
+                    </div>
+
+                    <div class="flex gap-2 mb-3">
+                        <select id="countrySelect" class="flex-1 text-xs font-extrabold px-3 py-2.5 rounded-2xl bg-white/85 border-2 border-[var(--card-border)] focus:outline-none">
+                        </select>
+                        <button type="button" id="addCountryBtn" onclick="addWorldClock()" class="ios-btn btn-primary px-3.5 py-2.5 rounded-2xl text-xs font-extrabold shrink-0">
+                            + Thêm
+                        </button>
+                    </div>
+
+                    <div id="worldClockGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Tùy chỉnh kiểu iOS Bottom Sheet -->
+    <div id="settingsModal" class="ios-modal-backdrop" onclick="handleBackdropClick(event)">
+        <div class="ios-bottom-sheet" onclick="event.stopPropagation()">
+            <div class="sheet-handle"></div>
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-base font-extrabold">🎨 Trang trí, Font & Chuông</h2>
+                <button type="button" onclick="closeSettings()" class="ios-btn w-8 h-8 rounded-full bg-white/80 border border-[var(--card-border)] font-extrabold text-xs">✕</button>
+            </div>
+
+            <!-- 1. Theme Pastel -->
+            <div class="mb-4">
+                <div class="text-xs font-extrabold text-[var(--text-muted)] mb-2">🌈 Theme Pastel</div>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" data-theme-btn="strawberry" onclick="setTheme('strawberry')" class="ios-btn py-2 px-2 rounded-xl text-xs font-extrabold bg-pink-100 text-pink-900 border-2 border-pink-300">🍓 Dâu Hồng</button>
+                    <button type="button" data-theme-btn="matcha" onclick="setTheme('matcha')" class="ios-btn py-2 px-2 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-900 border-2 border-emerald-300">🍵 Matcha</button>
+                    <button type="button" data-theme-btn="taro" onclick="setTheme('taro')" class="ios-btn py-2 px-2 rounded-xl text-xs font-extrabold bg-violet-100 text-violet-900 border-2 border-violet-300">🍠 Khoai Môn</button>
+                    <button type="button" data-theme-btn="sky" onclick="setTheme('sky')" class="ios-btn py-2 px-2 rounded-xl text-xs font-extrabold bg-sky-100 text-sky-900 border-2 border-sky-300">☁️ Trời Xanh</button>
+                    <button type="button" data-theme-btn="peach" onclick="setTheme('peach')" class="ios-btn py-2 px-2 rounded-xl text-xs font-extrabold bg-orange-100 text-orange-900 border-2 border-orange-300">🍑 Đào Cam</button>
+                    <button type="button" data-theme-btn="lemon" onclick="setTheme('lemon')" class="ios-btn py-2 px-2 rounded-xl text-xs font-extrabold bg-yellow-100 text-yellow-900 border-2 border-yellow-300">🍋 Chanh Vàng</button>
+                </div>
+            </div>
+
+            <!-- 2. Font chữ tùy chỉnh -->
+            <div class="mb-4">
+                <div class="text-xs font-extrabold text-[var(--text-muted)] mb-2">🔤 Font chữ tùy chỉnh</div>
+                <div id="fontOptions" class="grid grid-cols-2 gap-1.5 max-h-36 overflow-y-auto pr-1"></div>
+            </div>
+
+            <!-- 3. Mascot -->
+            <div class="mb-4">
+                <div class="text-xs font-extrabold text-[var(--text-muted)] mb-2">🐾 Bé Mascot</div>
+                <div id="mascotOptions" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <!-- 4. Trang trí bay xung quanh & Khung thẻ -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                <div>
+                    <div class="text-xs font-extrabold text-[var(--text-muted)] mb-1.5">✨ Trang trí xung quanh</div>
+                    <select id="decorSelect" onchange="setDecor(this.value)" class="w-full text-xs font-extrabold px-2.5 py-2 rounded-xl bg-white/85 border border-[var(--card-border)]">
+                        <option value="sakura">🌸 Hoa anh đào & lấp lánh</option>
+                        <option value="hearts">💖 Trái tim & nơ xinh</option>
+                        <option value="stars">⭐ Ngôi sao & mây hồng</option>
+                        <option value="sweet">🍓 Dâu tây & bánh ngọt</option>
+                        <option value="none">🍃 Tắt trang trí bay</option>
+                    </select>
+                </div>
+
+                <div>
+                    <div class="text-xs font-extrabold text-[var(--text-muted)] mb-1.5">🖼️ Khung viền thẻ</div>
+                    <select id="frameSelect" onchange="setFrame(this.value)" class="w-full text-xs font-extrabold px-2.5 py-2 rounded-xl bg-white/85 border border-[var(--card-border)]">
+                        <option value="none">✨ Viền bo tròn chuẩn</option>
+                        <option value="washi">🎀 Băng keo Washi Tape</option>
+                        <option value="stitch">🧵 Đường chỉ khâu cute</option>
+                        <option value="glow">🌟 Phát sáng pastel</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Định dạng giờ 24h / 12h Sáng-Tối -->
+            <div class="mb-4 p-3 rounded-2xl bg-white/75 border border-[var(--card-border)] flex items-center justify-between gap-2">
+                <div>
+                    <div class="text-xs font-extrabold">🕒 Định dạng hiển thị giờ</div>
+                    <div id="clockFormatDesc" class="text-[11px] font-bold text-[var(--text-muted)]">Đang dùng 24h (VD: 19:30)</div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" id="mode24hBtn" onclick="setHourFormatMode(true)" class="ios-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[var(--primary)] text-white">24h</button>
+                    <button type="button" id="mode12hBtn" onclick="setHourFormatMode(false)" class="ios-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white border border-[var(--card-border)]">12h Sáng/Tối</button>
+                </div>
+            </div>
+
+            <!-- 5. Chuông báo thức tùy chỉnh -->
+            <div class="p-3 rounded-2xl bg-white/75 border border-[var(--card-border)] space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold">🔔 Chuông hẹn giờ tùy chỉnh</span>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="previewAlarmSound()" class="ios-btn text-[11px] font-extrabold px-2.5 py-1 rounded-xl bg-white border border-[var(--card-border)]">
+                            ▶️ Nghe thử
+                        </button>
+                        <button type="button" onclick="stopAlarmSound()" class="ios-btn text-[11px] font-extrabold px-2.5 py-1 rounded-xl bg-white border border-[var(--card-border)]">
+                            ⏹️ Dừng
+                        </button>
+                    </div>
+                </div>
+
+                <select id="alarmSoundSelect" onchange="setAlarmSoundType(this.value)" class="w-full text-xs font-extrabold px-2.5 py-2 rounded-xl bg-white border border-[var(--card-border)]">
+                    <option value="marimba">🎶 Kawaii Marimba</option>
+                    <option value="meow">🐱 Mèo Meow Chime</option>
+                    <option value="musicbox">🎼 Hộp Nhạc Pastel</option>
+                    <option value="ting">🔔 Ting Ting Nhẹ Nhàng</option>
+                    <option value="cheerful">🌈 Sôi Động Vui Nhộn</option>
+                    <option value="custom">🎵 Nhạc tải từ máy của bạn</option>
+                </select>
+
+                <div class="flex items-center justify-between gap-2">
+                    <label class="ios-btn text-[11px] font-extrabold px-3 py-1.5 rounded-xl bg-white border border-[var(--card-border)] cursor-pointer shrink-0">
+                        📁 Chọn file nhạc
+                        <input type="file" accept="audio/*" onchange="handleCustomAudioUpload(event)" class="hidden" />
+                    </label>
+                    <span id="customAudioName" class="text-[11px] font-bold text-[var(--text-muted)] truncate">Chưa chọn file nhạc</span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <span class="text-[11px] font-extrabold text-[var(--text-muted)] shrink-0">Âm lượng:</span>
+                    <input id="alarmVolumeRange" type="range" min="0.05" max="1" step="0.05" value="0.75" oninput="setAlarmVolume(this.value)" class="flex-1 accent-[var(--primary)]" />
+                    <span id="alarmVolumeLabel" class="num-font text-[11px] font-extrabold w-10 text-right">75%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal nhập tên đồng hồ -->
+    <div id="titleModal" class="ios-modal-backdrop" onclick="if(event.target===this)closeTitleModal()">
+        <div class="ios-bottom-sheet" onclick="event.stopPropagation()">
+            <div class="sheet-handle"></div>
+            <h3 class="text-base font-extrabold mb-2">✏️ Đổi tên đồng hồ</h3>
+            <input id="titleInput" type="text" maxlength="32" class="w-full text-sm font-extrabold px-3.5 py-2.5 rounded-2xl bg-white/90 border-2 border-[var(--card-border)] mb-3 focus:outline-none" />
+            <div class="flex justify-end gap-2">
+                <button type="button" onclick="closeTitleModal()" class="ios-btn btn-secondary px-4 py-2 rounded-xl text-xs font-extrabold">Hủy</button>
+                <button type="button" onclick="saveTitleModal()" class="ios-btn btn-primary px-4 py-2 rounded-xl text-xs font-extrabold">Lưu tên</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast thông báo -->
+    <div id="toast" class="px-4 py-2 rounded-full text-xs font-extrabold text-white shadow-lg" style="background: var(--primary);"></div>
+
+    <script>
+        // ===== DANH SÁCH FONT, MASCOT & QUỐC GIA =====
+        const FONTS = [
+            { id: 'quicksand', name: 'Quicksand', css: "'Quicksand', 'Inter', sans-serif" },
+            { id: 'baloo', name: 'Baloo 2', css: "'Baloo 2', cursive, sans-serif" },
+            { id: 'comfortaa', name: 'Comfortaa', css: "'Comfortaa', cursive, sans-serif" },
+            { id: 'fredoka', name: 'Fredoka', css: "'Fredoka', sans-serif" },
+            { id: 'inter', name: 'Inter Gọn', css: "'Inter', sans-serif" },
+            { id: 'caveat', name: 'Caveat Viết Tay', css: "'Caveat', cursive" },
+            { id: 'pacifico', name: 'Pacifico Mềm', css: "'Pacifico', cursive" },
+            { id: 'jetbrains', name: 'JetBrains Mono', css: "'JetBrains Mono', monospace" },
+            { id: 'spacemono', name: 'Space Mono', css: "'Space Mono', monospace" },
+            { id: 'vt323', name: 'VT323 Pixel', css: "'VT323', monospace" }
+        ];
+
+        const MASCOTS = ['🐱', '🐻', '🐰', '🐸', '🍓', '🦊', '🐼', '🐥', '🦄', '🧸'];
+
+        const DEFAULT_PRESETS = [
+            { id: 'p-1m', label: '1 phút', seconds: 60 },
+            { id: 'p-5m', label: '5 phút', seconds: 300 },
+            { id: 'p-10m', label: '10 phút', seconds: 600 },
+            { id: 'p-25m', label: '25p Focus', seconds: 1500 }
+        ];
+
+        const COUNTRIES = [
+            { id: 'vn', name: 'Việt Nam', flag: '🇻🇳', tz: 'Asia/Ho_Chi_Minh', utc: 'UTC+7' },
+            { id: 'jp', name: 'Nhật Bản', flag: '🇯🇵', tz: 'Asia/Tokyo', utc: 'UTC+9' },
+            { id: 'kr', name: 'Hàn Quốc', flag: '🇰🇷', tz: 'Asia/Seoul', utc: 'UTC+9' },
+            { id: 'sg', name: 'Singapore', flag: '🇸🇬', tz: 'Asia/Singapore', utc: 'UTC+8' },
+            { id: 'th', name: 'Thái Lan', flag: '🇹🇭', tz: 'Asia/Bangkok', utc: 'UTC+7' },
+            { id: 'tw', name: 'Đài Loan', flag: '🇹🇼', tz: 'Asia/Taipei', utc: 'UTC+8' },
+            { id: 'gb', name: 'Anh (London)', flag: '🇬🇧', tz: 'Europe/London', utc: 'UTC+0/+1' },
+            { id: 'fr', name: 'Pháp (Paris)', flag: '🇫🇷', tz: 'Europe/Paris', utc: 'UTC+1/+2' },
+            { id: 'de', name: 'Đức (Berlin)', flag: '🇩🇪', tz: 'Europe/Berlin', utc: 'UTC+1/+2' },
+            { id: 'us_ny', name: 'Mỹ (New York)', flag: '🇺🇸', tz: 'America/New_York', utc: 'UTC-5/-4' },
+            { id: 'us_la', name: 'Mỹ (Los Angeles)', flag: '🇺🇸', tz: 'America/Los_Angeles', utc: 'UTC-8/-7' },
+            { id: 'au_syd', name: 'Úc (Sydney)', flag: '🇦🇺', tz: 'Australia/Sydney', utc: 'UTC+10/+11' },
+            { id: 'ca_tor', name: 'Canada (Toronto)', flag: '🇨🇦', tz: 'America/Toronto', utc: 'UTC-5/-4' },
+            { id: 'br_sp', name: 'Brazil (São Paulo)', flag: '🇧🇷', tz: 'America/Sao_Paulo', utc: 'UTC-3' }
+        ];
+
+        const STORAGE_KEY = 'kawaii_clock_3in1_prefs_v1';
+
+        const DEFAULT_PREFS = {
+            title: 'Bấm giờ siêu cute',
+            theme: 'strawberry',
+            font: 'quicksand',
+            mascot: '🐱',
+            decor: 'sakura',
+            frame: 'none',
+            sound: true,
+            use24h: true,
+            worldIds: ['vn', 'jp', 'us_ny', 'gb'],
+            customPresets: [],
+            alarms: [],
+            alarmSound: 'marimba',
+            alarmVolume: 0.75,
+            customAudioName: ''
+        };
+
+        let prefs = loadPrefs();
+        let customAudioDataUrl = '';
+        let customAudioPlayer = null;
+        let alarmRepeatInterval = null;
+        let audioCtx = null;
+
+        function loadPrefs() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return { ...DEFAULT_PREFS };
+                return { ...DEFAULT_PREFS, ...JSON.parse(raw) };
+            } catch (e) {
+                return { ...DEFAULT_PREFS };
+            }
+        }
+
+        function savePrefs() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+            } catch (e) {}
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => toast.classList.remove('show'), 2100);
+        }
+
+        // ===== ÂM THANH & CHUÔNG TÙY CHỈNH =====
+        function getAudioContext() {
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) audioCtx = new Ctx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            if (!prefs.sound) return;
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                if (type === 'pop') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(780, now + 0.07);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.085);
+                } else if (type === 'lap') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(660, now);
+                    osc.frequency.setValueAtTime(880, now + 0.06);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+                    osc.start(now);
+                    osc.stop(now + 0.15);
+                } else if (type === 'reset') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(420, now);
+                    osc.frequency.exponentialRampToValueAtTime(260, now + 0.12);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+                    osc.start(now);
+                    osc.stop(now + 0.14);
+                }
+            } catch (e) {}
+        }
+
+        function playSynthAlarmMelody(style = prefs.alarmSound) {
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const vol = Math.max(0.02, Number(prefs.alarmVolume || 0.75)) * 0.25;
+                const now = ctx.currentTime;
+
+                const notesMap = {
+                    marimba: [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5],
+                    meow: [620, 740, 580, 880, 700],
+                    musicbox: [783.99, 659.25, 523.25, 659.25, 783.99, 987.77],
+                    ting: [1046.5, 1318.5, 1567.98, 1318.5],
+                    cheerful: [587.33, 739.99, 880, 1174.66, 987.77, 1174.66]
+                };
+
+                const notes = notesMap[style] || notesMap.marimba;
+                const waveType = style === 'musicbox' ? 'sine' : (style === 'ting' ? 'triangle' : 'sine');
+
+                notes.forEach((freq, idx) => {
+                    const start = now + idx * 0.14;
+                    const dur = style === 'meow' ? 0.18 : 0.13;
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = waveType;
+                    if (style === 'meow') {
+                        osc.frequency.setValueAtTime(freq * 0.85, start);
+                        osc.frequency.exponentialRampToValueAtTime(freq * 1.12, start + dur * 0.6);
+                        osc.frequency.exponentialRampToValueAtTime(freq * 0.9, start + dur);
+                    } else {
+                        osc.frequency.setValueAtTime(freq, start);
+                    }
+                    gain.gain.setValueAtTime(0.001, start);
+                    gain.gain.linearRampToValueAtTime(vol, start + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0008, start + dur);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(start);
+                    osc.stop(start + dur + 0.02);
+                });
+            } catch (e) {}
+        }
+
+        function triggerAlarmOnce() {
+            if (prefs.alarmSound === 'custom' && customAudioDataUrl) {
+                stopCustomAudioPlayer();
+                customAudioPlayer = new Audio(customAudioDataUrl);
+                customAudioPlayer.volume = Math.max(0, Math.min(1, Number(prefs.alarmVolume || 0.75)));
+                customAudioPlayer.play().catch(() => playSynthAlarmMelody('marimba'));
+            } else {
+                playSynthAlarmMelody(prefs.alarmSound);
+            }
+        }
+
+        function stopCustomAudioPlayer() {
+            if (customAudioPlayer) {
+                try {
+                    customAudioPlayer.pause();
+                    customAudioPlayer.currentTime = 0;
+                } catch (e) {}
+                customAudioPlayer = null;
+            }
+        }
+
+        function startRepeatingAlarm() {
+            stopAlarmSound();
+            const btn = document.getElementById('stopAlarmBtn');
+            const alarmTabBtn = document.getElementById('stopMorningAlarmBtn');
+            if (btn) btn.classList.remove('hidden');
+            if (alarmTabBtn) alarmTabBtn.classList.remove('hidden');
+            triggerAlarmOnce();
+            alarmRepeatInterval = setInterval(() => {
+                triggerAlarmOnce();
+            }, 1900);
+        }
+
+        function stopAlarmSound() {
+            if (alarmRepeatInterval) {
+                clearInterval(alarmRepeatInterval);
+                alarmRepeatInterval = null;
+            }
+            stopCustomAudioPlayer();
+            const btn = document.getElementById('stopAlarmBtn');
+            const alarmTabBtn = document.getElementById('stopMorningAlarmBtn');
+            if (btn) btn.classList.add('hidden');
+            if (alarmTabBtn) alarmTabBtn.classList.add('hidden');
+        }
+
+        function previewAlarmSound() {
+            stopAlarmSound();
+            triggerAlarmOnce();
+            showToast('🔔 Đang nghe thử chuông...');
+        }
+
+        function setAlarmSoundType(val) {
+            prefs.alarmSound = val;
+            savePrefs();
+            updateCustomAlarmUI();
+            previewAlarmSound();
+        }
+
+        function setAlarmVolume(val) {
+            prefs.alarmVolume = Number(val);
+            savePrefs();
+            updateCustomAlarmUI();
+        }
+
+        function handleCustomAudioUpload(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            if (file.size > 6 * 1024 * 1024) {
+                showToast('⚠️ File nhạc nên dưới 6MB để chạy mượt nhé');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                customAudioDataUrl = ev.target.result;
+                prefs.customAudioName = file.name;
+                prefs.alarmSound = 'custom';
+                savePrefs();
+                updateCustomAlarmUI();
+                previewAlarmSound();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function updateCustomAlarmUI() {
+            const sel = document.getElementById('alarmSoundSelect');
+            const nameEl = document.getElementById('customAudioName');
+            const rangeEl = document.getElementById('alarmVolumeRange');
+            const volLabel = document.getElementById('alarmVolumeLabel');
+
+            if (sel) sel.value = prefs.alarmSound || 'marimba';
+            if (nameEl) {
+                nameEl.textContent = prefs.customAudioName
+                    ? `🎵 ${prefs.customAudioName}`
+                    : 'Chưa chọn file nhạc';
+            }
+            if (rangeEl) rangeEl.value = prefs.alarmVolume ?? 0.75;
+            if (volLabel) volLabel.textContent = `${Math.round((prefs.alarmVolume ?? 0.75) * 100)}%`;
+        }
+
+        function toggleSound() {
+            prefs.sound = !prefs.sound;
+            savePrefs();
+            document.getElementById('soundIcon').textContent = prefs.sound ? '🔊' : '🔇';
+            if (prefs.sound) playSound('pop');
+            showToast(prefs.sound ? '🔊 Đã bật âm thanh' : '🔇 Đã tắt âm thanh');
+        }
+
+        // ===== CHUYỂN TAB & VUỐT KIỂU IPHONE =====
+        const TAB_ORDER = ['stopwatch', 'timer', 'alarm', 'world'];
+        let activeTab = 'stopwatch';
+        let activeIndex = 0;
+
+        function switchTab(tabName, silent = false) {
+            const idx = TAB_ORDER.indexOf(tabName);
+            if (idx === -1) return;
+            activeTab = tabName;
+            activeIndex = idx;
+
+            const pill = document.getElementById('tabPill');
+            if (pill) {
+                pill.style.transform = `translateX(${idx * 100}%)`;
+            }
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabName);
+            });
+
+            const track = document.getElementById('iosTrack');
+            if (track) {
+                track.classList.remove('dragging');
+                track.style.transform = `translateX(-${idx * (100 / TAB_ORDER.length)}%)`;
+            }
+
+            TAB_ORDER.forEach((name, i) => {
+                const page = document.getElementById(`tab-${name}`);
+                if (!page) return;
+                page.classList.toggle('active-page', i === idx);
+                page.classList.toggle('inactive', i !== idx);
+            });
+
+            if (!silent) playSound('pop');
+        }
+
+        function initSwipeGestures() {
+            const viewport = document.getElementById('iosViewport');
+            const track = document.getElementById('iosTrack');
+            const pill = document.getElementById('tabPill');
+            if (!viewport || !track) return;
+
+            let startX = 0;
+            let startY = 0;
+            let deltaX = 0;
+            let isDragging = false;
+            let lockedAxis = null; // 'x' | 'y' | null
+
+            function onStart(x, y) {
+                startX = x;
+                startY = y;
+                deltaX = 0;
+                isDragging = true;
+                lockedAxis = null;
+                track.classList.add('dragging');
+            }
+
+            function onMove(x, y, e) {
+                if (!isDragging) return;
+                const dx = x - startX;
+                const dy = y - startY;
+
+                if (!lockedAxis) {
+                    if (Math.abs(dx) > 10 || Math.abs(dy) > 10) {
+                        lockedAxis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+                    }
+                }
+
+                if (lockedAxis === 'y') return;
+                if (lockedAxis === 'x' && e && e.cancelable) {
+                    e.preventDefault();
+                }
+
+                deltaX = dx;
+                const width = viewport.clientWidth || 1;
+                let rubberDx = deltaX;
+                if ((activeIndex === 0 && deltaX > 0) || (activeIndex === TAB_ORDER.length - 1 && deltaX < 0)) {
+                    rubberDx = deltaX * 0.28;
+                }
+
+                const baseOffset = -activeIndex * width;
+                track.style.transform = `translateX(${baseOffset + rubberDx}px)`;
+
+                if (pill) {
+                    const ratio = Math.max(-0.4, Math.min(0.4, -rubberDx / width));
+                    pill.style.transform = `translateX(${(activeIndex + ratio) * 100}%)`;
+                }
+            }
+
+            function onEnd() {
+                if (!isDragging) return;
+                isDragging = false;
+                track.classList.remove('dragging');
+
+                const width = viewport.clientWidth || 320;
+                const threshold = Math.min(72, width * 0.2);
+
+                let targetIdx = activeIndex;
+                if (lockedAxis === 'x') {
+                    if (deltaX < -threshold && activeIndex < TAB_ORDER.length - 1) {
+                        targetIdx = activeIndex + 1;
+                    } else if (deltaX > threshold && activeIndex > 0) {
+                        targetIdx = activeIndex - 1;
+                    }
+                }
+                switchTab(TAB_ORDER[targetIdx], targetIdx === activeIndex);
+            }
+
+            viewport.addEventListener('touchstart', (e) => {
+                if (!e.touches || !e.touches[0]) return;
+                onStart(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+
+            viewport.addEventListener('touchmove', (e) => {
+                if (!e.touches || !e.touches[0]) return;
+                onMove(e.touches[0].clientX, e.touches[0].clientY, e);
+            }, { passive: false });
+
+            viewport.addEventListener('touchend', onEnd);
+            viewport.addEventListener('touchcancel', onEnd);
+        }
+
+        // ===== TAB 1: BẤM GIỜ MILI GIÂY =====
+        let swRunning = false;
+        let swStartPerf = 0;
+        let swElapsedMs = 0;
+        let swRafId = null;
+        let laps = [];
+
+        function formatMsParts(ms) {
+            const safeMs = Math.max(0, Math.floor(ms));
+            const milli = safeMs % 1000;
+            const totalSec = Math.floor(safeMs / 1000);
+            const sec = totalSec % 60;
+            const min = Math.floor(totalSec / 60) % 60;
+            const hr = Math.floor(totalSec / 3600);
+            const pad2 = (n) => String(n).padStart(2, '0');
+            const pad3 = (n) => String(n).padStart(3, '0');
+            return {
+                main: `${pad2(hr)}:${pad2(min)}:${pad2(sec)}`,
+                ms: `.${pad3(milli)}`
+            };
+        }
+
+        function formatFullMs(ms) {
+            const p = formatMsParts(ms);
+            return `${p.main}${p.ms}`;
+        }
+
+        function renderStopwatchDisplay() {
+            const current = swRunning ? (swElapsedMs + (performance.now() - swStartPerf)) : swElapsedMs;
+            const parts = formatMsParts(current);
+            document.getElementById('swDisplay').innerHTML = `${parts.main}<span id="swMs" class="text-xl sm:text-2xl text-[var(--primary)]">${parts.ms}</span>`;
+        }
+
+        function stopwatchLoop() {
+            if (!swRunning) return;
+            renderStopwatchDisplay();
+            swRafId = requestAnimationFrame(stopwatchLoop);
+        }
+
+        function toggleStopwatch() {
+            const btn = document.getElementById('swStartBtn');
+            const lapBtn = document.getElementById('swLapBtn');
+            const mascot = document.getElementById('mascotDisplay');
+            const sub = document.getElementById('subStatus');
+
+            if (!swRunning) {
+                swRunning = true;
+                swStartPerf = performance.now();
+                btn.innerHTML = '⏸️ Tạm dừng';
+                lapBtn.disabled = false;
+                if (mascot) mascot.classList.add('mascot-running');
+                if (sub) sub.textContent = 'Đang chạy từng mili giây...';
+                playSound('pop');
+                swRafId = requestAnimationFrame(stopwatchLoop);
+            } else {
+                swElapsedMs += performance.now() - swStartPerf;
+                swRunning = false;
+                cancelAnimationFrame(swRafId);
+                renderStopwatchDisplay();
+                btn.innerHTML = '▶️ Tiếp tục';
+                if (mascot) mascot.classList.remove('mascot-running');
+                if (sub) sub.textContent = 'Đã tạm dừng';
+                playSound('pop');
+            }
+        }
+
+        function recordLap() {
+            if (!swRunning && swElapsedMs === 0) return;
+            const totalNow = swRunning ? (swElapsedMs + (performance.now() - swStartPerf)) : swElapsedMs;
+            const prevTotal = laps.length > 0 ? laps[0].totalMs : 0;
+            const splitMs = Math.max(0, totalNow - prevTotal);
+
+            laps.unshift({
+                index: laps.length + 1,
+                splitMs,
+                totalMs: totalNow
+            });
+            playSound('lap');
+            renderLaps();
+        }
+
+        function renderLaps() {
+            const container = document.getElementById('lapList');
+            if (!container) return;
+            if (laps.length === 0) {
+                container.innerHTML = `<div class="text-center text-xs font-bold text-[var(--text-muted)] py-6 rounded-2xl bg-white/50 border border-dashed border-[var(--card-border)]">Chưa có vòng nào — bấm <b>🚩 Vòng</b> khi đang chạy nhé!</div>`;
+                return;
+            }
+
+            let minSplit = Infinity;
+            let maxSplit = -Infinity;
+            if (laps.length >= 2) {
+                laps.forEach(l => {
+                    if (l.splitMs < minSplit) minSplit = l.splitMs;
+                    if (l.splitMs > maxSplit) maxSplit = l.splitMs;
+                });
+            }
+
+            container.innerHTML = laps.map(l => {
+                let badge = '';
+                if (laps.length >= 2 && l.splitMs === minSplit) {
+                    badge = `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">🚀 Nhanh nhất</span>`;
+                } else if (laps.length >= 2 && l.splitMs === maxSplit) {
+                    badge = `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">🐢 Chậm nhất</span>`;
+                }
+                return `
+                    <div class="flex items-center justify-between px-3 py-2 rounded-2xl bg-white/80 border border-[var(--card-border)] text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="font-extrabold text-[var(--primary)]">#${String(l.index).padStart(2, '0')}</span>
+                            ${badge}
+                        </div>
+                        <div class="num-font text-right">
+                            <div class="font-extrabold">+${formatFullMs(l.splitMs)}</div>
+                            <div class="text-[10px] text-[var(--text-muted)]">${formatFullMs(l.totalMs)}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function resetStopwatch() {
+            swRunning = false;
+            cancelAnimationFrame(swRafId);
+            swElapsedMs = 0;
+            laps = [];
+            renderStopwatchDisplay();
+            renderLaps();
+            document.getElementById('swStartBtn').innerHTML = '▶️ Bắt đầu';
+            document.getElementById('swLapBtn').disabled = true;
+            document.getElementById('mascotDisplay').classList.remove('mascot-running');
+            document.getElementById('subStatus').textContent = 'Đã đặt lại về 00:00:00.000';
+            playSound('reset');
+        }
+
+        function clearLaps() {
+            laps = [];
+            renderLaps();
+            showToast('🗑️ Đã xóa danh sách vòng');
+        }
+
+        function copyLaps() {
+            if (laps.length === 0) {
+                showToast('Chưa có vòng nào để sao chép');
+                return;
+            }
+            const text = [...laps].reverse().map(l => `Vòng #${l.index}: +${formatFullMs(l.splitMs)} | Tổng: ${formatFullMs(l.totalMs)}`).join('\n');
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('📋 Đã sao chép kết quả vòng!');
+            } catch (e) {
+                showToast('Không thể sao chép tự động');
+            }
+            document.body.removeChild(ta);
+        }
+
+        // ===== TAB 2: HẸN GIỜ + TÙY CHỈNH MỐC THỜI GIAN =====
+        let timerTotalSec = 300;
+        let timerRemainingSec = 300;
+        let timerRunning = false;
+        let timerInterval = null;
+        let timerEndPerf = 0;
+        let activePresetLabel = '5 phút';
+
+        function formatCountdown(sec) {
+            const s = Math.max(0, Math.ceil(sec));
+            const h = Math.floor(s / 3600);
+            const m = Math.floor((s % 3600) / 60);
+            const r = s % 60;
+            const pad = (n) => String(n).padStart(2, '0');
+            return h > 0 ? `${pad(h)}:${pad(m)}:${pad(r)}` : `${pad(m)}:${pad(r)}`;
+        }
+
+        function updateTimerUI() {
+            const disp = document.getElementById('timerDisplay');
+            const bar = document.getElementById('timerProgressBar');
+            const label = document.getElementById('timerLabelText');
+            if (disp) disp.textContent = formatCountdown(timerRemainingSec);
+            if (bar) {
+                const pct = timerTotalSec > 0 ? Math.max(0, Math.min(100, (timerRemainingSec / timerTotalSec) * 100)) : 0;
+                bar.style.width = `${pct}%`;
+            }
+            if (label) {
+                label.textContent = timerRunning
+                    ? `⏳ Đang đếm ngược (${activePresetLabel})`
+                    : `Mốc đang chọn: ${activePresetLabel}`;
+            }
+        }
+
+        function syncTimerFromInputs() {
+            if (timerRunning) return;
+            const h = Math.max(0, Math.min(99, parseInt(document.getElementById('tmHours').value, 10) || 0));
+            const m = Math.max(0, Math.min(59, parseInt(document.getElementById('tmMinutes').value, 10) || 0));
+            const s = Math.max(0, Math.min(59, parseInt(document.getElementById('tmSeconds').value, 10) || 0));
+            const total = h * 3600 + m * 60 + s;
+            timerTotalSec = total > 0 ? total : 10;
+            timerRemainingSec = timerTotalSec;
+            activePresetLabel = `${h ? h + 'g ' : ''}${m ? m + 'p ' : ''}${s ? s + 's' : ''}`.trim() || 'Tùy chỉnh';
+            updateTimerUI();
+        }
+
+        function applyPresetSeconds(sec, label) {
+            stopAlarmSound();
+            timerRunning = false;
+            clearInterval(timerInterval);
+            document.getElementById('timerStartBtn').innerHTML = '▶️ Bắt đầu hẹn giờ';
+
+            timerTotalSec = Math.max(1, sec);
+            timerRemainingSec = timerTotalSec;
+            activePresetLabel = label;
+
+            const h = Math.floor(timerTotalSec / 3600);
+            const m = Math.floor((timerTotalSec % 3600) / 60);
+            const s = timerTotalSec % 60;
+            document.getElementById('tmHours').value = h;
+            document.getElementById('tmMinutes').value = m;
+            document.getElementById('tmSeconds').value = s;
+
+            updateTimerUI();
+            playSound('pop');
+        }
+
+        function renderTimerPresets() {
+            const box = document.getElementById('timerPresetsContainer');
+            if (!box) return;
+
+            const customList = Array.isArray(prefs.customPresets) ? prefs.customPresets : [];
+            const defaultHtml = DEFAULT_PRESETS.map(p => `
+                <button type="button" onclick="applyPresetSeconds(${p.seconds}, '${p.label.replace(/'/g, "\\'")}')" class="ios-btn btn-secondary text-xs font-extrabold px-2.5 py-1.5 rounded-xl">
+                    ${p.label}
+                </button>
+            `).join('');
+
+            const customHtml = customList.map((cp, idx) => `
+                <div class="inline-flex items-center gap-1 rounded-xl bg-white/85 border-2 border-[var(--card-border)] px-2 py-1">
+                    <button type="button" onclick="applyPresetSeconds(${cp.seconds}, '${String(cp.label).replace(/'/g, "\\'")}')" class="text-xs font-extrabold text-[var(--primary)]">
+                        ⭐ ${cp.label}
+                    </button>
+                    <button type="button" onclick="removeCustomPreset(${idx})" title="Xóa mốc này" class="text-[10px] font-extrabold text-rose-500 hover:scale-110">✕</button>
+                </div>
+            `).join('');
+
+            box.innerHTML = defaultHtml + customHtml;
+        }
+
+        function toggleCustomPresetForm(forceState) {
+            const form = document.getElementById('customPresetForm');
+            if (!form) return;
+            const next = typeof forceState === 'boolean' ? forceState : form.classList.contains('hidden');
+            form.classList.toggle('hidden', !next);
+            if (next) {
+                document.getElementById('customPresetName').focus();
+            }
+        }
+
+        function addCustomPreset() {
+            const rawName = (document.getElementById('customPresetName').value || '').trim();
+            const h = Math.max(0, Math.min(99, parseInt(document.getElementById('cpHours').value, 10) || 0));
+            const m = Math.max(0, Math.min(59, parseInt(document.getElementById('cpMinutes').value, 10) || 0));
+            const s = Math.max(0, Math.min(59, parseInt(document.getElementById('cpSeconds').value, 10) || 0));
+            const totalSec = h * 3600 + m * 60 + s;
+
+            if (totalSec <= 0) {
+                showToast('⚠️ Vui lòng nhập thời gian lớn hơn 0 giây');
+                return;
+            }
+
+            const timeShort = formatCountdown(totalSec);
+            const label = rawName ? `${rawName} (${timeShort})` : timeShort;
+
+            if (!Array.isArray(prefs.customPresets)) prefs.customPresets = [];
+            prefs.customPresets.push({ label, seconds: totalSec });
+            savePrefs();
+            renderTimerPresets();
+            applyPresetSeconds(totalSec, label);
+            document.getElementById('customPresetName').value = '';
+            toggleCustomPresetForm(false);
+            showToast(`✅ Đã thêm mốc "${label}"`);
+        }
+
+        function removeCustomPreset(idx) {
+            if (!Array.isArray(prefs.customPresets)) return;
+            prefs.customPresets.splice(idx, 1);
+            savePrefs();
+            renderTimerPresets();
+            showToast('🗑️ Đã xóa mốc tùy chỉnh');
+        }
+
+        function spawnConfetti() {
+            const colors = ['#ec4899', '#10b981', '#8b5cf6', '#0ea5e9', '#f59e0b', '#f43f5e'];
+            for (let i = 0; i < 36; i++) {
+                const el = document.createElement('div');
+                el.className = 'confetti-piece';
+                el.style.left = `${Math.random() * 100}vw`;
+                el.style.width = `${6 + Math.random() * 7}px`;
+                el.style.height = `${10 + Math.random() * 10}px`;
+                el.style.backgroundColor = colors[i % colors.length];
+                el.style.borderRadius = Math.random() > 0.5 ? '999px' : '2px';
+                el.style.animationDuration = `${1.8 + Math.random() * 1.6}s`;
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 3600);
+            }
+        }
+
+        function toggleTimer() {
+            stopAlarmSound();
+            const btn = document.getElementById('timerStartBtn');
+            if (!timerRunning) {
+                syncTimerFromInputs();
+                if (timerRemainingSec <= 0) timerRemainingSec = timerTotalSec;
+                timerRunning = true;
+                timerEndPerf = performance.now() + timerRemainingSec * 1000;
+                btn.innerHTML = '⏸️ Tạm dừng';
+                playSound('pop');
+
+                timerInterval = setInterval(() => {
+                    const leftSec = Math.max(0, (timerEndPerf - performance.now()) / 1000);
+                    timerRemainingSec = leftSec;
+                    updateTimerUI();
+                    if (leftSec <= 0) {
+                        clearInterval(timerInterval);
+                        timerRunning = false;
+                        btn.innerHTML = '▶️ Bắt đầu hẹn giờ';
+                        document.getElementById('timerLabelText').textContent = '🎉 Hết giờ rồi nè!';
+                        spawnConfetti();
+                        startRepeatingAlarm();
+                        showToast('⏰ Hết giờ hẹn rồi!');
+                    }
+                }, 120);
+            } else {
+                timerRunning = false;
+                clearInterval(timerInterval);
+                timerRemainingSec = Math.max(0, (timerEndPerf - performance.now()) / 1000);
+                updateTimerUI();
+                btn.innerHTML = '▶️ Tiếp tục';
+                playSound('pop');
+            }
+        }
+
+        function resetTimer() {
+            stopAlarmSound();
+            timerRunning = false;
+            clearInterval(timerInterval);
+            timerRemainingSec = timerTotalSec;
+            document.getElementById('timerStartBtn').innerHTML = '▶️ Bắt đầu hẹn giờ';
+            updateTimerUI();
+            playSound('reset');
+        }
+
+        // ===== TAB 3: BÁO THỨC =====
+        const DAY_NAMES = { 1: 'T2', 2: 'T3', 3: 'T4', 4: 'T5', 5: 'T6', 6: 'T7', 0: 'CN' };
+        let selectedAlarmDays = [];
+        let lastTriggeredMinuteKey = '';
+        let alarmInputPeriod = 'AM';
+
+        function formatDisplayClock(hour24, minute, second = null, includeSeconds = false) {
+            const h24 = ((Number(hour24) % 24) + 24) % 24;
+            const mStr = String(Math.max(0, Math.min(59, Number(minute) || 0))).padStart(2, '0');
+            const sStr = second !== null ? `:${String(Math.max(0, Math.min(59, Number(second) || 0))).padStart(2, '0')}` : '';
+
+            if (prefs.use24h) {
+                return `${String(h24).padStart(2, '0')}:${mStr}${includeSeconds ? sStr : ''}`;
+            }
+
+            const isNight = h24 >= 18 || h24 < 6;
+            const periodText = isNight ? 'Tối' : 'Sáng';
+            const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+            return `${String(h12).padStart(2, '0')}:${mStr}${includeSeconds ? sStr : ''} ${periodText}`;
+        }
+
+        function setAlarmInputPeriod(period) {
+            alarmInputPeriod = period === 'PM' ? 'PM' : 'AM';
+            const amBtn = document.getElementById('alarmPeriodAM');
+            const pmBtn = document.getElementById('alarmPeriodPM');
+            if (amBtn) {
+                const isAm = alarmInputPeriod === 'AM';
+                amBtn.className = isAm
+                    ? 'ios-btn px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-[var(--primary)] text-white'
+                    : 'ios-btn px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-white text-[var(--text-main)] border border-[var(--card-border)]';
+            }
+            if (pmBtn) {
+                const isPm = alarmInputPeriod === 'PM';
+                pmBtn.className = isPm
+                    ? 'ios-btn px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-[var(--primary)] text-white'
+                    : 'ios-btn px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-white text-[var(--text-main)] border border-[var(--card-border)]';
+            }
+        }
+
+        function syncAlarmInputModeUI() {
+            const periodRow = document.getElementById('alarmPeriodRow');
+            const hourLabel = document.getElementById('alarmHourLabel');
+            const hourInp = document.getElementById('alarmHourInput');
+            if (!hourInp) return;
+
+            const curVal = parseInt(hourInp.value, 10);
+            const safeVal = Number.isNaN(curVal) ? 7 : curVal;
+
+            if (prefs.use24h) {
+                if (periodRow) {
+                    periodRow.classList.add('hidden');
+                    periodRow.classList.remove('flex');
+                }
+                if (hourLabel) hourLabel.textContent = 'GIỜ (0-23)';
+                hourInp.min = '0';
+                hourInp.max = '23';
+                const h24 = alarmInputPeriod === 'PM'
+                    ? (safeVal % 12) + 12
+                    : (safeVal % 12);
+                hourInp.value = String(Math.max(0, Math.min(23, h24))).padStart(2, '0');
+            } else {
+                if (periodRow) {
+                    periodRow.classList.remove('hidden');
+                    periodRow.classList.add('flex');
+                }
+                if (hourLabel) hourLabel.textContent = 'GIỜ (1-12)';
+                hourInp.min = '1';
+                hourInp.max = '12';
+                const h24 = Math.max(0, Math.min(23, safeVal));
+                setAlarmInputPeriod(h24 >= 12 ? 'PM' : 'AM');
+                const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+                hourInp.value = String(h12).padStart(2, '0');
+            }
+        }
+
+        function updateAlarmPeriodPreview() {
+            if (prefs.use24h) return;
+            const hourInp = document.getElementById('alarmHourInput');
+            if (!hourInp) return;
+            const v = parseInt(hourInp.value, 10);
+            if (!Number.isNaN(v) && v >= 1 && v <= 12) {
+                if (v === 12) {
+                    // Giữ nguyên Sáng/Tối người dùng chọn cho 12:xx
+                    setAlarmInputPeriod(alarmInputPeriod);
+                }
+            }
+        }
+
+        function toggleAlarmDay(day) {
+            const idx = selectedAlarmDays.indexOf(day);
+            if (idx >= 0) {
+                selectedAlarmDays.splice(idx, 1);
+            } else {
+                selectedAlarmDays.push(day);
+            }
+            document.querySelectorAll('.alarm-day-btn').forEach(btn => {
+                const d = Number(btn.dataset.day);
+                const active = selectedAlarmDays.includes(d);
+                btn.classList.toggle('bg-[var(--primary)]', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('border-[var(--primary)]', active);
+                btn.classList.toggle('bg-white/80', !active);
+            });
+            playSound('pop');
+        }
+
+        function formatAlarmTime(hour, minute) {
+            const h = String(hour).padStart(2, '0');
+            const m = String(minute).padStart(2, '0');
+            return `${h}:${m}`;
+        }
+
+        function addAlarm() {
+            const hRaw = parseInt(document.getElementById('alarmHourInput').value, 10);
+            const mRaw = parseInt(document.getElementById('alarmMinuteInput').value, 10);
+            let hour = 7;
+
+            if (prefs.use24h) {
+                hour = Number.isNaN(hRaw) ? 7 : Math.max(0, Math.min(23, hRaw));
+            } else {
+                const h12 = Number.isNaN(hRaw) ? 7 : Math.max(1, Math.min(12, hRaw));
+                if (alarmInputPeriod === 'AM') {
+                    hour = h12 === 12 ? 0 : h12;
+                } else {
+                    hour = h12 === 12 ? 12 : h12 + 12;
+                }
+            }
+
+            const minute = Number.isNaN(mRaw) ? 0 : Math.max(0, Math.min(59, mRaw));
+            const label = (document.getElementById('alarmLabelInput').value || '').trim() || 'Báo thức';
+
+            if (!Array.isArray(prefs.alarms)) prefs.alarms = [];
+            prefs.alarms.push({
+                id: 'al-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                hour,
+                minute,
+                label,
+                days: [...selectedAlarmDays],
+                enabled: true
+            });
+
+            savePrefs();
+            renderAlarms();
+            document.getElementById('alarmLabelInput').value = '';
+            selectedAlarmDays = [];
+            document.querySelectorAll('.alarm-day-btn').forEach(btn => {
+                btn.classList.remove('bg-[var(--primary)]', 'text-white', 'border-[var(--primary)]');
+                btn.classList.add('bg-white/80');
+            });
+            playSound('pop');
+            showToast(`⏰ Đã đặt báo thức ${formatDisplayClock(hour, minute)}`);
+        }
+
+        function toggleAlarmItem(id) {
+            if (!Array.isArray(prefs.alarms)) return;
+            const item = prefs.alarms.find(a => a.id === id);
+            if (!item) return;
+            item.enabled = !item.enabled;
+            savePrefs();
+            renderAlarms();
+            playSound('pop');
+        }
+
+        function deleteAlarmItem(id) {
+            if (!Array.isArray(prefs.alarms)) return;
+            prefs.alarms = prefs.alarms.filter(a => a.id !== id);
+            savePrefs();
+            renderAlarms();
+            showToast('🗑️ Đã xóa báo thức');
+        }
+
+        function renderAlarms() {
+            const box = document.getElementById('alarmListContainer');
+            if (!box) return;
+            const list = Array.isArray(prefs.alarms) ? prefs.alarms : [];
+
+            if (list.length === 0) {
+                box.innerHTML = `<div class="text-center text-xs font-bold text-[var(--text-muted)] py-5 rounded-2xl bg-white/50 border border-dashed border-[var(--card-border)]">Chưa có báo thức nào — đặt giờ ở trên nhé 🥰</div>`;
+                return;
+            }
+
+            box.innerHTML = list.map(a => {
+                const repeatText = (Array.isArray(a.days) && a.days.length > 0)
+                    ? a.days.map(d => DAY_NAMES[d]).join(', ')
+                    : 'Một lần';
+                return `
+                    <div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-white/85 border-2 border-[var(--card-border)] ${a.enabled ? '' : 'opacity-60'}">
+                        <div class="min-w-0">
+                            <div class="num-font text-lg sm:text-xl font-extrabold text-[var(--primary)] leading-tight">${formatDisplayClock(a.hour, a.minute)}</div>
+                            <div class="text-xs font-extrabold truncate mt-0.5">${a.label}</div>
+                            <div class="text-[10px] font-bold text-[var(--text-muted)]">🔁 ${repeatText}</div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="toggleAlarmItem('${a.id}')" class="ios-btn px-2.5 py-1 rounded-xl text-[11px] font-extrabold ${a.enabled ? 'bg-emerald-100 text-emerald-700 border border-emerald-300' : 'bg-slate-100 text-slate-500 border border-slate-300'}">
+                                ${a.enabled ? 'Bật' : 'Tắt'}
+                            </button>
+                            <button type="button" onclick="deleteAlarmItem('${a.id}')" title="Xóa báo thức" class="ios-btn w-7 h-7 rounded-xl bg-rose-50 text-rose-500 border border-rose-200 text-xs font-extrabold">✕</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function tickClockAndAlarms() {
+            const now = new Date();
+            const liveEl = document.getElementById('alarmLiveClock');
+            if (liveEl) {
+                liveEl.textContent = `Hiện tại: ${formatDisplayClock(now.getHours(), now.getMinutes(), now.getSeconds(), true)}`;
+            }
+
+            const curH = now.getHours();
+            const curM = now.getMinutes();
+            const curDay = now.getDay();
+            const minuteKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}-${curH}-${curM}`;
+
+            if (minuteKey === lastTriggeredMinuteKey) return;
+
+            const list = Array.isArray(prefs.alarms) ? prefs.alarms : [];
+            let triggered = false;
+
+            list.forEach(a => {
+                if (!a.enabled) return;
+                if (a.hour === curH && a.minute === curM) {
+                    const hasDays = Array.isArray(a.days) && a.days.length > 0;
+                    const matchDay = !hasDays || a.days.includes(curDay);
+                    if (matchDay) {
+                        triggered = true;
+                        if (!hasDays) {
+                            a.enabled = false;
+                        }
+                        showToast(`⏰ Báo thức: ${a.label} (${formatDisplayClock(a.hour, a.minute)})`);
+                    }
+                }
+            });
+
+            if (triggered) {
+                lastTriggeredMinuteKey = minuteKey;
+                savePrefs();
+                renderAlarms();
+                spawnConfetti();
+                startRepeatingAlarm();
+            }
+        }
+
+        setInterval(() => {
+            tickClockAndAlarms();
+            if (activeTab === 'world') renderWorldClocks();
+        }, 1000);
+
+        // ===== TAB 4: GIỜ THẾ GIỚI (TỐI ĐA 4 ĐỒNG HỒ) =====
+        const MAX_WORLD_CLOCKS = 4;
+
+        function initWorldSelect() {
+            const select = document.getElementById('countrySelect');
+            if (!select) return;
+            select.innerHTML = COUNTRIES.map(c =>
+                `<option value="${c.id}">${c.flag} ${c.name} (${c.utc})</option>`
+            ).join('');
+        }
+
+        function addWorldClock() {
+            if (!Array.isArray(prefs.worldIds)) prefs.worldIds = [];
+            if (prefs.worldIds.length >= MAX_WORLD_CLOCKS) {
+                showToast(`⚠️ Chỉ hiển thị tối đa ${MAX_WORLD_CLOCKS} đồng hồ quốc gia`);
+                return;
+            }
+            const select = document.getElementById('countrySelect');
+            if (!select) return;
+            const chosenId = select.value;
+            if (!chosenId) return;
+            if (prefs.worldIds.includes(chosenId)) {
+                showToast('💡 Quốc gia này đã có trong danh sách');
+                return;
+            }
+            prefs.worldIds.push(chosenId);
+            savePrefs();
+            renderWorldClocks();
+            playSound('pop');
+            showToast('🌍 Đã thêm đồng hồ quốc gia');
+        }
+
+        function removeWorldClock(id) {
+            if (!Array.isArray(prefs.worldIds)) return;
+            prefs.worldIds = prefs.worldIds.filter(item => item !== id);
+            savePrefs();
+            renderWorldClocks();
+            playSound('pop');
+            showToast('🗑️ Đã xóa đồng hồ quốc gia');
+        }
+
+        function syncHourFormatUI() {
+            const is24 = Boolean(prefs.use24h);
+            const btn = document.getElementById('hourFormatBtn');
+            const headerBtn = document.getElementById('headerClockModeBtn');
+            const desc = document.getElementById('clockFormatDesc');
+            const m24 = document.getElementById('mode24hBtn');
+            const m12 = document.getElementById('mode12hBtn');
+
+            if (btn) btn.textContent = is24 ? '24h' : '12h Sáng/Tối';
+            if (headerBtn) headerBtn.textContent = is24 ? '24h' : '12h';
+            if (desc) {
+                desc.textContent = is24
+                    ? 'Đang dùng 24h (VD: 19:30)'
+                    : 'Đang dùng 12h Sáng / Tối (VD: 07:30 Tối)';
+            }
+            if (m24) {
+                m24.className = is24
+                    ? 'ios-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[var(--primary)] text-white'
+                    : 'ios-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white border border-[var(--card-border)]';
+            }
+            if (m12) {
+                m12.className = !is24
+                    ? 'ios-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[var(--primary)] text-white'
+                    : 'ios-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white border border-[var(--card-border)]';
+            }
+            syncAlarmInputModeUI();
+        }
+
+        function setHourFormatMode(use24h) {
+            prefs.use24h = Boolean(use24h);
+            savePrefs();
+            syncHourFormatUI();
+            renderWorldClocks();
+            renderAlarms();
+            tickClockAndAlarms();
+            playSound('pop');
+            showToast(prefs.use24h ? '🕒 Đã chuyển sang giờ 24h' : '🌅 Đã chuyển sang giờ 12h Sáng/Tối');
+        }
+
+        function toggleHourFormat() {
+            setHourFormatMode(!prefs.use24h);
+        }
+
+        function renderWorldClocks() {
+            const grid = document.getElementById('worldClockGrid');
+            const countLabel = document.getElementById('worldCountLabel');
+            const addBtn = document.getElementById('addCountryBtn');
+            if (!grid) return;
+
+            if (!Array.isArray(prefs.worldIds)) prefs.worldIds = [];
+            const activeIds = prefs.worldIds.slice(0, MAX_WORLD_CLOCKS);
+
+            if (countLabel) {
+                countLabel.textContent = `Đã chọn: ${activeIds.length} / ${MAX_WORLD_CLOCKS} quốc gia`;
+            }
+            if (addBtn) {
+                addBtn.disabled = activeIds.length >= MAX_WORLD_CLOCKS;
+                addBtn.classList.toggle('opacity-50', activeIds.length >= MAX_WORLD_CLOCKS);
+            }
+
+            if (activeIds.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center text-xs font-bold text-[var(--text-muted)] py-6 rounded-2xl bg-white/50 border border-dashed border-[var(--card-border)]">Chưa có đồng hồ nào — chọn quốc gia và bấm <b>+ Thêm</b> (tối đa 4 ô) nhé!</div>`;
+                return;
+            }
+
+            const now = new Date();
+
+            grid.innerHTML = activeIds.map(id => {
+                const country = COUNTRIES.find(c => c.id === id) || COUNTRIES[0];
+                let timeStr = '';
+                let dateStr = '';
+                let hourNum = now.getHours();
+
+                try {
+                    const fmt = new Intl.DateTimeFormat('en-US', {
+                        timeZone: country.tz,
+                        hour12: false,
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit'
+                    });
+                    const parts = fmt.formatToParts(now);
+                    const hPart = parseInt((parts.find(p => p.type === 'hour') || {}).value || '0', 10);
+                    const mPart = parseInt((parts.find(p => p.type === 'minute') || {}).value || '0', 10);
+                    const sPart = parseInt((parts.find(p => p.type === 'second') || {}).value || '0', 10);
+                    hourNum = hPart;
+                    timeStr = formatDisplayClock(hPart, mPart, sPart, true);
+
+                    dateStr = now.toLocaleDateString('vi-VN', {
+                        timeZone: country.tz,
+                        weekday: 'short',
+                        day: '2-digit',
+                        month: '2-digit'
+                    });
+                } catch (e) {
+                    hourNum = now.getHours();
+                    timeStr = formatDisplayClock(now.getHours(), now.getMinutes(), now.getSeconds(), true);
+                    dateStr = now.toLocaleDateString('vi-VN');
+                }
+
+                const isDay = hourNum >= 6 && hourNum < 18;
+                const dayBadge = isDay
+                    ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700">☀️ Ngày</span>`
+                    : `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700">🌙 Đêm</span>`;
+
+                return `
+                    <div class="rounded-2xl bg-white/85 border-2 border-[var(--card-border)] p-3 flex flex-col justify-between gap-2">
+                        <div class="flex items-start justify-between gap-1">
+                            <div class="min-w-0">
+                                <div class="text-xs font-extrabold truncate">${country.flag} ${country.name}</div>
+                                <div class="text-[10px] font-bold text-[var(--text-muted)]">${country.utc} • ${dateStr}</div>
+                            </div>
+                            <button type="button" onclick="removeWorldClock('${country.id}')" title="Xóa đồng hồ" class="ios-btn w-6 h-6 rounded-lg bg-rose-50 text-rose-500 border border-rose-200 text-[11px] font-extrabold shrink-0">✕</button>
+                        </div>
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="num-font text-lg sm:text-xl font-extrabold text-[var(--primary)]">${timeStr}</span>
+                            ${dayBadge}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ===== THEME, FONT, MASCOT, TRANG TRÍ & KHUNG THẺ =====
+        function setTheme(themeName) {
+            prefs.theme = themeName;
+            savePrefs();
+            document.body.setAttribute('data-theme', themeName);
+            document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+                const active = btn.dataset.themeBtn === themeName;
+                btn.classList.toggle('ring-2', active);
+                btn.classList.toggle('ring-[var(--primary)]', active);
+                btn.classList.toggle('scale-[1.03]', active);
+            });
+        }
+
+        function setFont(fontId) {
+            const found = FONTS.find(f => f.id === fontId) || FONTS[0];
+            prefs.font = found.id;
+            savePrefs();
+            document.documentElement.style.setProperty('--app-font', found.css);
+            document.body.style.fontFamily = found.css;
+            renderFontOptions();
+        }
+
+        function renderFontOptions() {
+            const container = document.getElementById('fontOptions');
+            if (!container) return;
+            container.innerHTML = FONTS.map(f => {
+                const active = prefs.font === f.id;
+                return `
+                    <button type="button" onclick="setFont('${f.id}'); playSound('pop');" style="font-family: ${f.css};" class="ios-btn text-left px-3 py-2 rounded-xl text-xs font-bold border-2 transition ${active ? 'bg-[var(--primary)] text-white border-[var(--primary)]' : 'bg-white/80 text-[var(--text-main)] border-[var(--card-border)]'}">
+                        ${f.name} — 12:34
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setMascot(emoji) {
+            prefs.mascot = emoji;
+            savePrefs();
+            const el = document.getElementById('mascotDisplay');
+            const splashEl = document.getElementById('splashMascot');
+            if (el) el.textContent = emoji;
+            if (splashEl) splashEl.textContent = emoji;
+            renderMascotOptions();
+        }
+
+        function renderMascotOptions() {
+            const container = document.getElementById('mascotOptions');
+            if (!container) return;
+            container.innerHTML = MASCOTS.map(m => {
+                const active = prefs.mascot === m;
+                return `
+                    <button type="button" onclick="setMascot('${m}'); playSound('pop');" class="ios-btn w-9 h-9 rounded-xl text-lg flex items-center justify-center border-2 ${active ? 'bg-[var(--primary-soft)] border-[var(--primary)] scale-110' : 'bg-white/80 border-[var(--card-border)]'}">
+                        ${m}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setDecor(mode) {
+            prefs.decor = mode;
+            savePrefs();
+            const sel = document.getElementById('decorSelect');
+            if (sel) sel.value = mode;
+
+            const layer = document.getElementById('decorLayer');
+            if (!layer) return;
+            layer.innerHTML = '';
+
+            const sets = {
+                sakura: ['🌸', '✨', '🌷', '💮'],
+                hearts: ['💖', '💕', '🎀', '💗'],
+                stars: ['⭐', '🌟', '☁️', '🌙'],
+                sweet: ['🍓', '🧁', '🍬', '🍡'],
+                none: []
+            };
+
+            const icons = sets[mode] || sets.sakura;
+            if (icons.length === 0) return;
+
+            for (let i = 0; i < 14; i++) {
+                const item = document.createElement('div');
+                item.className = 'floating-decor';
+                item.textContent = icons[i % icons.length];
+                item.style.left = `${(i * 7.3) % 96}%`;
+                item.style.fontSize = `${14 + (i % 4) * 5}px`;
+                item.style.animationDuration = `${11 + (i % 5) * 3}s`;
+                item.style.animationDelay = `${-(i * 1.4)}s`;
+                layer.appendChild(item);
+            }
+        }
+
+        function setFrame(frameType) {
+            prefs.frame = frameType;
+            savePrefs();
+            const sel = document.getElementById('frameSelect');
+            if (sel) sel.value = frameType;
+
+            const card = document.getElementById('mainCard');
+            if (!card) return;
+            card.classList.remove('frame-stitch', 'frame-glow', 'frame-washi');
+            if (frameType === 'stitch') card.classList.add('frame-stitch');
+            if (frameType === 'glow') card.classList.add('frame-glow');
+            if (frameType === 'washi') card.classList.add('frame-washi');
+        }
+
+        // ===== MODAL TÙY CHỈNH & ĐỔI TÊN =====
+        function openSettings() {
+            renderFontOptions();
+            renderMascotOptions();
+            updateCustomAlarmUI();
+            document.getElementById('settingsModal').classList.add('open');
+            playSound('pop');
+        }
+
+        function closeSettings() {
+            document.getElementById('settingsModal').classList.remove('open');
+        }
+
+        function handleBackdropClick(e) {
+            if (e.target.id === 'settingsModal') closeSettings();
+        }
+
+        function editTitle() {
+            const inp = document.getElementById('titleInput');
+            inp.value = prefs.title;
+            document.getElementById('titleModal').classList.add('open');
+            setTimeout(() => inp.focus(), 120);
+        }
+
+        function closeTitleModal() {
+            document.getElementById('titleModal').classList.remove('open');
+        }
+
+        function saveTitleModal() {
+            const val = (document.getElementById('titleInput').value || '').trim();
+            prefs.title = val || 'Bấm giờ siêu cute';
+            savePrefs();
+            document.getElementById('appTitle').textContent = prefs.title;
+            closeTitleModal();
+            showToast('✨ Đã cập nhật tên đồng hồ!');
+        }
+
+        // ===== KHUNG LOAD KHỞI ĐỘNG =====
+        let splashTimer = null;
+        let splashDone = false;
+
+        function startSplashLoader() {
+            const splash = document.getElementById('splashScreen');
+            const bar = document.getElementById('splashBar');
+            const percentEl = document.getElementById('splashPercent');
+            const statusEl = document.getElementById('splashStatus');
+            const mascotEl = document.getElementById('splashMascot');
+            const titleEl = document.getElementById('splashTitle');
+
+            if (!splash || !bar || !percentEl) return;
+
+            if (mascotEl) mascotEl.textContent = prefs.mascot || '🐱';
+            if (titleEl) titleEl.textContent = prefs.title || 'Bấm giờ siêu cute';
+
+            const steps = [
+                { pct: 25, text: 'Đang pha trà & xếp sticker...' },
+                { pct: 58, text: 'Đang đồng bộ giờ 4 quốc gia...' },
+                { pct: 86, text: 'Đang chỉnh chuông báo cute...' },
+                { pct: 100, text: 'Sẵn sàng rồi nè! 💖' }
+            ];
+
+            let currentPct = 0;
+
+            const setProgress = (targetPct) => {
+                currentPct = Math.min(100, Math.max(currentPct, targetPct));
+                bar.style.width = `${currentPct}%`;
+                percentEl.textContent = `${Math.round(currentPct)}%`;
+                const matched = [...steps].reverse().find(s => currentPct >= s.pct);
+                if (matched && statusEl && !splashDone) {
+                    statusEl.textContent = matched.text;
+                }
+            };
+
+            setProgress(15);
+
+            splashTimer = setInterval(() => {
+                if (splashDone) return;
+                const nextPct = currentPct < 88 ? currentPct + 12 : 92;
+                setProgress(nextPct);
+            }, 80);
+
+            const finishSplash = () => {
+                if (splashDone) return;
+                splashDone = true;
+                clearInterval(splashTimer);
+                setProgress(100);
+                setTimeout(() => {
+                    splash.classList.add('splash-hide');
+                }, 200);
+            };
+
+            const minDelay = new Promise(resolve => setTimeout(resolve, 550));
+            const fontsReady = (document.fonts && document.fonts.ready)
+                ? document.fonts.ready.catch(() => {})
+                : Promise.resolve();
+
+            Promise.all([minDelay, fontsReady]).then(finishSplash);
+            setTimeout(finishSplash, 1400);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', startSplashLoader);
+        } else {
+            startSplashLoader();
+        }
+
+        // ===== KHỞI TẠO BAN ĐẦU =====
+        window.onload = function () {
+            document.getElementById('appTitle').textContent = prefs.title;
+            document.getElementById('soundIcon').textContent = prefs.sound ? '🔊' : '🔇';
+            syncHourFormatUI();
+            updateCustomAlarmUI();
+            setTheme(prefs.theme);
+            setFont(prefs.font);
+            setMascot(prefs.mascot);
+            setDecor(prefs.decor);
+            setFrame(prefs.frame);
+            initWorldSelect();
+            renderWorldClocks();
+            renderAlarms();
+            tickClockAndAlarms();
+            renderTimerPresets();
+            updateTimerUI();
+            switchTab('stopwatch', true);
+            initSwipeGestures();
+        };
+    </script>
+</body>
+</html>
